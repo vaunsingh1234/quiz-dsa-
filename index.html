@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game - Test Your Knowledge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <div class="container">
+            <header class="header">
+                <h1 class="title">🧠 Quiz Game</h1>
+                <p class="subtitle">Test your knowledge and compete with others!</p>
+            </header>
+            
+            <div class="home-content">
+                <div class="quiz-info">
+                    <h2>Ready to Start?</h2>
+                    <p>Answer 10 questions and see how you rank on the leaderboard!</p>
+                    <ul class="features">
+                        <li>✨ Multiple choice questions</li>
+                        <li>⏱️ Timer for each question</li>
+                        <li>🏆 Dynamic leaderboard</li>
+                        <li>💾 Persistent scores</li>
+                    </ul>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="startQuizBtn" class="btn btn-primary">
+                        <span>Start Quiz</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                    <button id="viewLeaderboardBtn" class="btn btn-secondary">
+                        View Leaderboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Page -->
+    <div id="quizPage" class="page">
+        <div class="container">
+            <header class="quiz-header">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="questionCounter" class="question-counter">Question 1 of 10</span>
+                </div>
+                
+                <div class="quiz-timer">
+                    <div class="timer-circle">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="timer-bg"></circle>
+                            <circle id="timerProgress" cx="50" cy="50" r="45" class="timer-progress"></circle>
+                        </svg>
+                        <span id="timerText" class="timer-text">30</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="quiz-content">
+                <div class="question-container">
+                    <h2 id="questionText" class="question-text"></h2>
+                </div>
+                
+                <div class="options-container">
+                    <button class="option-btn" data-option="0">
+                        <span class="option-letter">A</span>
+                        <span class="option-text"></span>
+                    </button>
+                    <button class="option-btn" data-option="1">
+                        <span class="option-letter">B</span>
+                        <span class="option-text"></span>
+                    </button>
+                    <button class="option-btn" data-option="2">
+                        <span class="option-letter">C</span>
+                        <span class="option-text"></span>
+                    </button>
+                    <button class="option-btn" data-option="3">
+                        <span class="option-letter">D</span>
+                        <span class="option-text"></span>
+                    </button>
+                </div>
+                
+                <div id="feedbackContainer" class="feedback-container hidden">
+                    <div id="feedbackText" class="feedback-text"></div>
+                    <button id="nextQuestionBtn" class="btn btn-primary">Next Question</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="resultsPage" class="page">
+        <div class="container">
+            <div class="results-content">
+                <div class="results-header">
+                    <h2>🎉 Quiz Complete!</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="finalScore" class="score-number">0</span>
+                            <span class="score-label">/ 10</span>
+                        </div>
+                        <div class="score-percentage">
+                            <span id="scorePercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+                    <button id="viewResultsLeaderboardBtn" class="btn btn-secondary">View Leaderboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 Leaderboard</h2>
+                <button id="closeLeaderboardBtn" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div id="leaderboardContainer" class="leaderboard-container">
+                    <div class="leaderboard-header">
+                        <span class="rank-header">Rank</span>
+                        <span class="name-header">Name</span>
+                        <span class="score-header">Score</span>
+                        <span class="percentage-header">%</span>
+                    </div>
+                    <div id="leaderboardList" class="leaderboard-list">
+                        <!-- Leaderboard entries will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="emptyLeaderboard" class="empty-leaderboard hidden">
+                    <p>No scores yet! Be the first to play and set a record! 🎯</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Name Input Modal -->
+    <div id="nameModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Enter Your Name</h2>
+            </div>
+            
+            <div class="modal-body">
+                <div class="name-input-container">
+                    <input type="text" id="playerNameInput" placeholder="Your name" maxlength="20" required>
+                    <button id="submitNameBtn" class="btn btn-primary">Submit Score</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

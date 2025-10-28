@@ -1,0 +1,32 @@
+{
+  "name": "quiz-game",
+  "version": "1.0.0",
+  "description": "Interactive web-based quiz game with dynamic leaderboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx live-server --port=3000 --open=/index.html",
+    "dev": "npx live-server --port=3000 --open=/index.html --watch=.",
+    "demo": "npx live-server --port=3001 --open=/demo.html",
+    "build": "echo 'No build process needed - static files only'",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "quiz",
+    "game",
+    "javascript",
+    "html",
+    "css",
+    "leaderboard",
+    "sorting-algorithms"
+  ],
+  "author": "Quiz Game Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "local"
+  },
+  "homepage": "index.html"
+}

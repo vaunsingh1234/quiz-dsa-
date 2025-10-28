@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithms Demo - Quiz Game</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .demo-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 15px;
+        }
+        .demo-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .array-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Sorting Algorithms Demo</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            This demo showcases the sorting algorithms used in the Quiz Game leaderboard
+        </p>
+
+        <div class="demo-section">
+            <h2>📊 Sample Leaderboard Data</h2>
+            <div class="array-display" id="originalArray">
+                Original: [Player1: 8, Player2: 6, Player3: 9, Player4: 7, Player5: 5]
+            </div>
+            <button class="btn" onclick="generateRandomData()">Generate Random Data</button>
+            <button class="btn" onclick="resetToOriginal()">Reset to Original</button>
+        </div>
+
+        <div class="demo-section">
+            <h2>⚡ Quick Sort (Primary Algorithm)</h2>
+            <div class="array-display" id="quickSortResult">
+                Click "Sort with Quick Sort" to see the result
+            </div>
+            <button class="btn" onclick="performQuickSort()">Sort with Quick Sort</button>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="quickSortTime">-</div>
+                    <div class="stat-label">Time (ms)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="quickSortComparisons">-</div>
+                    <div class="stat-label">Comparisons</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🔄 Bubble Sort (Alternative Algorithm)</h2>
+            <div class="array-display" id="bubbleSortResult">
+                Click "Sort with Bubble Sort" to see the result
+            </div>
+            <button class="btn" onclick="performBubbleSort()">Sort with Bubble Sort</button>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="bubbleSortTime">-</div>
+                    <div class="stat-label">Time (ms)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bubbleSortComparisons">-</div>
+                    <div class="stat-label">Comparisons</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>📈 Performance Comparison</h2>
+            <div class="array-display" id="performanceComparison">
+                Run both algorithms to see the comparison
+            </div>
+            <button class="btn" onclick="compareAlgorithms()">Compare Both Algorithms</button>
+        </div>
+    </div>
+
+    <script>
+        // Sample leaderboard data
+        let currentData = [
+            { name: 'Player1', score: 8 },
+            { name: 'Player2', score: 6 },
+            { name: 'Player3', score: 9 },
+            { name: 'Player4', score: 7 },
+            { name: 'Player5', score: 5 }
+        ];
+
+        const originalData = [...currentData];
+
+        // Quick Sort Implementation
+        function quickSort(arr, low, high, stats = { comparisons: 0 }) {
+            if (low < high) {
+                const pivotIndex = partition(arr, low, high, stats);
+                quickSort(arr, low, pivotIndex - 1, stats);
+                quickSort(arr, pivotIndex + 1, high, stats);
+            }
+            return arr;
+        }
+
+        function partition(arr, low, high, stats) {
+            const pivot = arr[high].score;
+            let i = low - 1;
+            
+            for (let j = low; j < high; j++) {
+                stats.comparisons++;
+                if (arr[j].score >= pivot) { // Descending order
+                    i++;
+                    swap(arr, i, j);
+                }
+            }
+            
+            swap(arr, i + 1, high);
+            return i + 1;
+        }
+
+        // Bubble Sort Implementation
+        function bubbleSort(arr, stats = { comparisons: 0 }) {
+            const n = arr.length;
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    stats.comparisons++;
+                    if (arr[j].score < arr[j + 1].score) { // Descending order
+                        swap(arr, j, j + 1);
+                    }
+                }
+            }
+            return arr;
+        }
+
+        function swap(arr, i, j) {
+            const temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+
+        function formatArray(arr) {
+            return arr.map(item => `${item.name}: ${item.score}`).join(', ');
+        }
+
+        function generateRandomData() {
+            currentData = Array.from({ length: 10 }, (_, i) => ({
+                name: `Player${i + 1}`,
+                score: Math.floor(Math.random() * 10) + 1
+            }));
+            document.getElementById('originalArray').textContent = 
+                `Original: [${formatArray(currentData)}]`;
+            clearResults();
+        }
+
+        function resetToOriginal() {
+            currentData = [...originalData];
+            document.getElementById('originalArray').textContent = 
+                `Original: [${formatArray(currentData)}]`;
+            clearResults();
+        }
+
+        function clearResults() {
+            document.getElementById('quickSortResult').textContent = 'Click "Sort with Quick Sort" to see the result';
+            document.getElementById('bubbleSortResult').textContent = 'Click "Sort with Bubble Sort" to see the result';
+            document.getElementById('performanceComparison').textContent = 'Run both algorithms to see the comparison';
+            document.getElementById('quickSortTime').textContent = '-';
+            document.getElementById('quickSortComparisons').textContent = '-';
+            document.getElementById('bubbleSortTime').textContent = '-';
+            document.getElementById('bubbleSortComparisons').textContent = '-';
+        }
+
+        function performQuickSort() {
+            const data = [...currentData];
+            const stats = { comparisons: 0 };
+            const startTime = performance.now();
+            
+            quickSort(data, 0, data.length - 1, stats);
+            
+            const endTime = performance.now();
+            const time = Math.round((endTime - startTime) * 1000) / 1000;
+            
+            document.getElementById('quickSortResult').textContent = 
+                `Sorted: [${formatArray(data)}]`;
+            document.getElementById('quickSortTime').textContent = time;
+            document.getElementById('quickSortComparisons').textContent = stats.comparisons;
+        }
+
+        function performBubbleSort() {
+            const data = [...currentData];
+            const stats = { comparisons: 0 };
+            const startTime = performance.now();
+            
+            bubbleSort(data, stats);
+            
+            const endTime = performance.now();
+            const time = Math.round((endTime - startTime) * 1000) / 1000;
+            
+            document.getElementById('bubbleSortResult').textContent = 
+                `Sorted: [${formatArray(data)}]`;
+            document.getElementById('bubbleSortTime').textContent = time;
+            document.getElementById('bubbleSortComparisons').textContent = stats.comparisons;
+        }
+
+        function compareAlgorithms() {
+            const data1 = [...currentData];
+            const data2 = [...currentData];
+            
+            // Quick Sort
+            const quickStats = { comparisons: 0 };
+            const quickStart = performance.now();
+            quickSort(data1, 0, data1.length - 1, quickStats);
+            const quickEnd = performance.now();
+            const quickTime = Math.round((quickEnd - quickStart) * 1000) / 1000;
+            
+            // Bubble Sort
+            const bubbleStats = { comparisons: 0 };
+            const bubbleStart = performance.now();
+            bubbleSort(data2, bubbleStats);
+            const bubbleEnd = performance.now();
+            const bubbleTime = Math.round((bubbleEnd - bubbleStart) * 1000) / 1000;
+            
+            const comparison = `
+                Quick Sort: ${quickTime}ms, ${quickStats.comparisons} comparisons
+                Bubble Sort: ${bubbleTime}ms, ${bubbleStats.comparisons} comparisons
+                Winner: ${quickTime < bubbleTime ? 'Quick Sort' : 'Bubble Sort'} (faster)
+            `;
+            
+            document.getElementById('performanceComparison').textContent = comparison;
+        }
+
+        // Initialize display
+        document.getElementById('originalArray').textContent = 
+            `Original: [${formatArray(currentData)}]`;
+    </script>
+</body>
+</html>
